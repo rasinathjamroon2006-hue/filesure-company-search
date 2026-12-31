@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FileSure | Company search</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div class="wrap">FileSure company search</div></header>
+
+  <section class="search-area">
+    <div class="wrap">
+      <h1>Find a company</h1>
+      <label for="search">Company name or CIN</label>
+      <input id="search" type="search" maxlength="100" autocomplete="off" placeholder="Example: Manthan Logistics">
+      <div class="controls">
+        <div><label for="state">State</label><select id="state"><option value="">All states</option></select></div>
+        <div><label for="status">Status</label><select id="status"><option value="">All statuses</option></select></div>
+        <button id="reset" type="button">Reset filters</button>
+        <button id="download" type="button" class="primary" disabled>Download CSV</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <p id="message" aria-live="polite">Loading companies…</p>
+    <table id="table" hidden>
+      <thead><tr><th>Company and CIN</th><th>State</th><th>Status</th><th>Incorporated</th><th class="num">Paid-up capital</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+    <nav id="pager" hidden aria-label="Result pages">
+      <button id="prev" type="button">Previous</button>
+      <span id="page-info"></span>
+      <button id="next" type="button">Next</button>
+    </nav>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
